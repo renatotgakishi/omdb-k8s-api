@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: omdb-api-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: omdb-api
+  template:
+    metadata:
+      labels:
+        app: omdb-api
+    spec:
+      containers:
+      - name: omdb-api
+        image: omdb-api
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 80
+        env:
+        - name: Omdb__ApiKey
+          value: "a2615148"
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+          limits:
+            cpu: "500m"
+            memory: "256Mi"
